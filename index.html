@@ -36,12 +36,15 @@
     .csssize { height: auto !important; }
     .t-tildalabel, .t-tildalabel-free { display: none !important; }
     img { max-width: 100%; }
+
+    /* чтобы шапка «прилипала» на всей странице */
+    #rec6816862401 { display: contents; }
   </style>
 </head>
 <body>
 <div id="allrecords" class="t-records" data-tilda-cookie="no">
 
-  <!-- ШАПКА / МЕНЮ -->
+  <!-- ================= ШАПКА / МЕНЮ ================= -->
   <div id="rec6816862401" class="r t-rec">
     <header class="vb-h7k-nav" id="vb-h7k-nav" aria-label="Шапка сайта">
       <style>
@@ -72,9 +75,26 @@
           padding: 12px 22px; background: var(--vb-h7k-accent); color: #fff;
           font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 2px; white-space: nowrap;
         }
-        .vb-h7k-nav__burger { display: none; width: 46px; height: 46px; background: transparent; border: 1px solid var(--vb-h7k-line); cursor: pointer; }
-        .vb-h7k-nav__burger-box { display: flex; flex-direction: column; gap: 5px; width: 20px; margin: 0 auto; }
-        .vb-h7k-nav__burger-box span { display: block; height: 2px; background: var(--vb-h7k-text); }
+        .vb-h7k-nav__burger {
+          display: none;
+          width: auto;
+          height: 46px;
+          padding: 0 14px;
+          background: transparent;
+          color: var(--vb-h7k-text);
+          border: 1px solid var(--vb-h7k-line);
+          border-radius: 6px;
+          cursor: pointer;
+          font-family: var(--t-headline-font);
+          font-size: 15px;
+          font-weight: 700;
+          align-items: center;
+          justify-content: center;
+          white-space: nowrap;
+        }
+        .vb-h7k-nav__burger-text--close { display: none; }
+        .vb-h7k-nav.is-open .vb-h7k-nav__burger-text--open { display: none; }
+        .vb-h7k-nav.is-open .vb-h7k-nav__burger-text--close { display: inline; }
         .vb-h7k-nav__backdrop { display: none; }
         @media (max-width: 959px) {
           .vb-h7k-nav__burger { display: inline-flex; align-items: center; }
@@ -109,10 +129,11 @@
             <li><a class="vb-h7k-nav__link" href="#voprosy">Вопросы и ответы</a></li>
             <li><a class="vb-h7k-nav__link" href="#ceny">Цены</a></li>
           </ul>
-          <a class="vb-h7k-nav__cta" href="#kontakty">Мои контакты</a>
+          <a class="vb-h7k-nav__cta" href="contacts.html">Мои контакты</a>
         </nav>
         <button class="vb-h7k-nav__burger" type="button" id="vb-burger" aria-label="Открыть меню">
-          <span class="vb-h7k-nav__burger-box"><span></span><span></span><span></span></span>
+          <span class="vb-h7k-nav__burger-text vb-h7k-nav__burger-text--open">Содержание</span>
+          <span class="vb-h7k-nav__burger-text vb-h7k-nav__burger-text--close">Закрыть</span>
         </button>
       </div>
       <script>
@@ -128,7 +149,7 @@
     </header>
   </div>
 
-  <!-- ВЕРХНИЙ БЛОК / КОНТАКТЫ -->
+  <!-- ================= ВЕРХНИЙ БЛОК / КОНТАКТЫ ================= -->
   <div id="rec6816862501" class="r t-rec">
     <section class="vb-k7g-contacts" id="kontakty">
       <style>
@@ -148,9 +169,9 @@
         .vb-k7g-contacts__visual { width: 160px; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 44px rgba(3,26,17,.45); line-height: 0; }
         .vb-k7g-contacts__visual img { display: block; width: 100%; height: auto; }
         .vb-k7g-contacts__title { margin: 0; font-family: var(--t-headline-font); font-size: clamp(2rem, 5vw, 4rem); line-height: 1.05; font-weight: 800; color: #fff; }
-        .vb-k7g-contacts__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; }
+        .vb-k7g-contacts__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
         .vb-k7g-contacts__btn { padding: 17px 32px; border-radius: 14px; background: #34a375; color: #07301F; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
-        .vb-k7g-contacts__link { color: var(--on-dark); font-size: 1rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(169,212,190,.55); padding-bottom: 3px; }
+        .vb-k7g-contacts__link { color: var(--on-dark); font-size: 1rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(169,212,190,.55); padding-bottom: 2px; line-height: 1.2; }
         .vb-k7g-contacts__nav { width: 100%; max-width: 940px; margin: 36px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); }
         .vb-k7g-contacts__nav-title { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: var(--mint); }
         .vb-k7g-contacts__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -182,7 +203,7 @@
     </section>
   </div>
 
-  <!-- ПОЧЕМУ ВЫБИРАЮТ -->
+  <!-- ================= ПОЧЕМУ ВЫБИРАЮТ ================= -->
   <section class="vb-k2b-why" id="pochemu">
     <style>
       .vb-k2b-why, .vb-k2b-why * { box-sizing: border-box; }
@@ -245,7 +266,7 @@
     </div>
   </section>
 
-  <!-- УСЛУГИ -->
+  <!-- ================= УСЛУГИ ================= -->
   <section class="vb-k3c-serv" id="uslugi">
     <style>
       .vb-k3c-serv, .vb-k3c-serv * { box-sizing: border-box; }
@@ -349,7 +370,7 @@
     </div>
   </section>
 
-  <!-- ГОТОВЫЕ РЕШЕНИЯ -->
+  <!-- ================= ГОТОВЫЕ РЕШЕНИЯ ================= -->
   <section class="vb-k4d-prog" id="resheniya">
     <style>
       .vb-k4d-prog, .vb-k4d-prog * { box-sizing: border-box; }
@@ -439,7 +460,7 @@
     </div>
   </section>
 
-  <!-- ПРОЦЕСС РАБОТЫ -->
+  <!-- ================= ПРОЦЕСС РАБОТЫ ================= -->
   <section class="vb-k5e-steps" id="protsess">
     <style>
       .vb-k5e-steps, .vb-k5e-steps * { box-sizing: border-box; }
@@ -472,7 +493,7 @@
     </div>
   </section>
 
-  <!-- ВОПРОСЫ И ОТВЕТЫ -->
+  <!-- ================= ВОПРОСЫ И ОТВЕТЫ ================= -->
   <section class="vb-k6f-faq" id="voprosy">
     <style>
       .vb-k6f-faq, .vb-k6f-faq * { box-sizing: border-box; }
@@ -536,7 +557,7 @@
     </script>
   </section>
 
-  <!-- ЦЕНЫ -->
+  <!-- ================= ЦЕНЫ ================= -->
   <section class="vb-k3p-prices" id="ceny">
     <style>
       .vb-k3p-prices, .vb-k3p-prices * { box-sizing: border-box; }
@@ -576,7 +597,7 @@
     </div>
   </section>
 
-  <!-- ФИНАЛЬНАЯ ОБЛОЖКА / КОНТАКТЫ -->
+  <!-- ================= ФИНАЛЬНАЯ ОБЛОЖКА / КОНТАКТЫ ================= -->
   <section class="vb-k7x-cover" id="cover">
     <style>
       .vb-k7x-cover, .vb-k7x-cover * { box-sizing: border-box; }
@@ -627,7 +648,7 @@
           <a class="vb-k7x-cover__link vb-k7x-cover__link--tg" href="https://t.me/obrvladimir" target="_blank" rel="noopener">Телеграм</a>
           <a class="vb-k7x-cover__link vb-k7x-cover__link--wa" href="https://wa.me/79196552009" target="_blank" rel="noopener">Вотсап</a>
           <a class="vb-k7x-cover__link vb-k7x-cover__link--mail" href="mailto:rabotana5@internet.ru">Почта</a>
-          <a class="vb-k7x-cover__link vb-k7x-cover__link--web" href="#">Сайт</a>
+          <a class="vb-k7x-cover__link vb-k7x-cover__link--web" href="contacts.html">Контакты</a>
           <a class="vb-k7x-cover__link vb-k7x-cover__link--av" href="https://www.avito.ru/" target="_blank" rel="noopener">Авито</a>
         </div>
       </div>
